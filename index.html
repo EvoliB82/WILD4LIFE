@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WILD4LIFE – Four species. One planet. One future.</title>
+<meta name="description" content="WILD4LIFE is a fictional conservation organisation created for a school project, inspired by Zealandia in Wellington, New Zealand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- LOADER -->
+<div id="loader"><span>WILD4LIFE</span><i></i></div>
+
+<!-- NAVIGATION (collapses to a menu on mobile) -->
+<header id="nav">
+  <a href="#home" class="logo" aria-label="WILD4LIFE home">WILD<b>4</b>LIFE</a>
+  <button id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  <nav id="menu">
+    <a href="#mission">Our mission</a><a href="#species">Our species</a><a href="#actions">Our actions</a><a href="#help">Take action</a>
+    <button id="presBtn" class="ghost">Presentation mode</button>
+  </nav>
+</header>
+
+<main>
+<!-- HOME / HERO -->
+<section id="home" class="hero">
+  <div class="bg" data-img="Koala_climbing_tree.jpg"></div>
+  <div class="hero-in">
+    <p class="kicker">An international conservation organisation (fictional)</p>
+    <h1>WILD<b>4</b>LIFE</h1>
+    <p class="slogan">Four species. One planet. One future.</p>
+    <p class="lead">We protect biodiversity, restore natural habitats and work to prevent extinction.</p>
+    <a href="#help" class="btn">Join the movement</a>
+  </div>
+  <a href="#mission" class="scroll" aria-label="Scroll down">Scroll</a>
+</section>
+
+<section class="wrap preview" aria-label="The four species">
+  <div id="previews"></div>
+</section>
+
+<!-- OUR MISSION -->
+<section id="mission" class="wrap two">
+  <div class="rv">
+    <h2>Why biodiversity matters</h2>
+    <p>Every species is a thread in a web of life. Pull one out and the web weakens: soil gets poorer, crops lose their pollinators and pests lose their predators. Healthy ecosystems clean our water, store carbon and keep food growing.</p>
+    <h3>Our philosophy</h3>
+    <p>We protect <em>places</em>, not just animals. If the habitat is healthy and the threats are removed, wildlife can recover on its own. We combine science, local communities and patience.</p>
+    <h3>How reserves protect wildlife</h3>
+    <p>A nature reserve gives species a safe core: controlled access, predator management, monitoring and restored vegetation. From there, animals can recover and, over time, spread to the surrounding land.</p>
+  </div>
+  <div class="rv">
+    <h3>Our inspiration: Zealandia, Wellington</h3>
+    <p><b>Zealandia Te Māra a Tāne</b> is a real sanctuary in Wellington, New Zealand, surrounded by a predator-proof fence. WILD4LIFE is a <b>fictional</b> organisation created for a school presentation. It is inspired by projects like Zealandia but is not affiliated with it.</p>
+    <div class="map"><iframe title="Map of Zealandia, Wellington" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=174.70%2C-41.32%2C174.80%2C-41.26&layer=mapnik&marker=-41.2899%2C174.7536"></iframe></div>
+    <small>Map © OpenStreetMap contributors.</small>
+  </div>
+</section>
+
+<!-- OUR SPECIES: interactive four-species selector -->
+<section id="species" class="dark">
+  <div class="wrap">
+    <h2>Our four species</h2>
+    <div id="tabs" role="tablist"></div>
+    <article id="panel" aria-live="polite"></article>
+  </div>
+</section>
+
+<!-- RANGE MAP -->
+<section class="wrap two" id="range">
+  <div class="rv">
+    <h2>Where we work</h2>
+    <p>Tap a marker. Kiwi live only in New Zealand and koalas only in eastern Australia. Ants and mantises live almost everywhere, so our work with them is global.</p>
+    <p id="mapInfo" class="note">Select a marker on the map.</p>
+  </div>
+  <svg id="globe" viewBox="0 0 400 300" role="img" aria-label="Simplified map of Australia and New Zealand">
+    <circle cx="200" cy="150" r="140" class="sea"/>
+    <g class="orbit"><ellipse cx="200" cy="150" rx="140" ry="50"/><ellipse cx="200" cy="150" rx="70" ry="140"/><ellipse cx="200" cy="150" rx="140" ry="110"/></g>
+    <path class="land" d="M110 120 L140 100 L190 105 L215 90 L240 120 L255 160 L240 200 L200 210 L170 195 L135 205 L110 175 Z"/>
+    <path class="land" d="M292 150 L305 135 L312 150 L300 175 Z"/>
+    <path class="land" d="M290 185 L305 178 L300 205 L282 215 Z"/>
+    <g class="pin" data-t="Kiwi – North Island, New Zealand. Zealandia sits near Wellington, our inspiration." tabindex="0"><circle cx="302" cy="150" r="5"/><circle cx="302" cy="150" r="5" class="pulse"/></g>
+    <g class="pin" data-t="Koalas – eastern Australia: eucalyptus forests, now cut by roads and cities." tabindex="0"><circle cx="232" cy="155" r="5"/><circle cx="232" cy="155" r="5" class="pulse"/></g>
+    <g class="pin" data-t="Ants and mantises – found across most of the world, including both countries." tabindex="0"><circle cx="170" cy="150" r="5"/><circle cx="170" cy="150" r="5" class="pulse"/></g>
+    <text x="150" y="170" class="lbl">AUSTRALIA</text><text x="290" y="230" class="lbl">NEW ZEALAND</text>
+  </svg>
+</section>
+
+<!-- OUR ACTIONS: interactive tabs -->
+<section id="actions" class="dark alt">
+  <div class="wrap">
+    <h2>Our actions</h2>
+    <div class="acts"><ul id="actList"></ul><div id="actBody" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<!-- STATISTICS (placeholders only) -->
+<section class="wrap" id="stats">
+  <h2>Our impact</h2>
+  <p class="note"><b>Illustrative placeholders.</b> WILD4LIFE is fictional, so these numbers are not real. In a real NGO, each one would be a verified figure with a source.</p>
+  <div class="statrow">
+    <div><strong>4</strong><span>species featured (real)</span></div>
+    <div><strong>2</strong><span>countries on our map (real)</span></div>
+    <div><strong>[XX]</strong><span>hectares restored (placeholder)</span></div>
+    <div><strong>[XX]</strong><span>animals monitored (placeholder)</span></div>
+  </div>
+</section>
+
+<!-- TAKE ACTION -->
+<section id="help" class="finale">
+  <div class="bg" data-img="Meat_eater_ant_feeding_on_honey02.jpg"></div>
+  <div class="wrap">
+    <h2>You can help</h2>
+    <div class="helps">
+      <div><h3>Reduce pesticide use</h3><p>Choose natural pest control. Pesticides harm ants, mantises and the animals that eat them.</p></div>
+      <div><h3>Protect habitats</h3><p>Leave wild corners in your garden, plant native flowers and keep to marked paths.</p></div>
+      <div><h3>Support conservation groups</h3><p>Donate, volunteer or join a local planting or clean-up day.</p></div>
+      <div><h3>Raise awareness</h3><p>Share what you learned today with your family, your class and your friends.</p></div>
+    </div>
+    <p class="big">Four species. One planet. One future.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>WILD4LIFE is a fictional organisation made for a school project. Inspired by Zealandia Te Māra a Tāne, Wellington (not affiliated).</p>
+  <p id="credits">Photos: Wikimedia Commons (open licences). Check each file’s page for author and licence before public use. Map data © OpenStreetMap contributors.</p>
+</footer>
+
+<!-- PRESENTATION MODE: one full-screen slide per step -->
+<div id="pres" hidden aria-label="Presentation mode">
+  <div id="slides"></div>
+  <div class="pbar"><span id="pcount"></span><span>← → to move · Esc to exit</span><button id="pexit" class="ghost">Exit</button></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
